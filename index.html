@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFECEF">
+  <meta name="description" content="A little apology letter waiting for Ayman.">
+  <meta property="og:title" content="For Ayman — Apology Letter">
+  <meta property="og:description" content="A little letter is waiting for you. Tap to open.">
+  <meta property="og:type" content="website">
+  <title>For Ayman — Apology Letter</title>
+
+  <!-- Inline sparkle favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23A82B57' d='M16 2.5C17.2 10.6 21.4 14.8 29.5 16 21.4 17.2 17.2 21.4 16 29.5 14.8 21.4 10.6 17.2 2.5 16 10.6 14.8 14.8 10.6 16 2.5z'/%3E%3C/svg%3E">
+
+  <!-- Preconnect & load fonts cleanly -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&family=Fuzzy+Bubbles:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Preload cat photos so they appear instantly when envelope opens -->
+  <link rel="preload" as="image" href="assets/cat-rose.png">
+  <link rel="preload" as="image" href="assets/cat-crying.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient twinkling sparkles background -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Full-viewport HiDPI Canvas for Dust Disintegration, Sparkles & Confetti -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+
+    <!-- STAGE 1: Sealed Envelope View -->
+    <section id="envelope-section" class="stage envelope-section" aria-label="Sealed apology envelope">
+      <header class="stage-header envelope-intro-1">
+        <h1 class="display-title">For Ayman</h1>
+        <p class="subtitle">A little letter is waiting for you</p>
+      </header>
+
+      <div class="envelope-stage envelope-intro-2">
+        <button id="envelope-trigger" type="button" class="envelope-body" aria-label="Open apology envelope for Ayman">
+          <span class="envelope-shadow" aria-hidden="true"></span>
+          <span class="envelope-back" aria-hidden="true"></span>
+
+          <span class="envelope-letter-peek" aria-hidden="true">
+            <span class="peek-lines"></span>
+            <span class="peek-title">To ayman...</span>
+            <span class="peek-sparkle">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C13 8.2 15.8 11 22 12c-6.2 1-9 3.8-10 10-1-6.2-3.8-9-10-10 6.2-1 9-3.8 10-10z"/>
+              </svg>
+            </span>
+          </span>
+
+          <span class="envelope-front-left" aria-hidden="true"></span>
+          <span class="envelope-front-right" aria-hidden="true"></span>
+          <span class="envelope-front-bottom" aria-hidden="true"></span>
+
+          <span class="envelope-flap-wrap" aria-hidden="true">
+            <span class="envelope-flap-front"></span>
+            <span class="envelope-flap-back"></span>
+          </span>
+
+          <!-- Wax Seal with gentle pulse ring -->
+          <span class="wax-seal-anchor" aria-hidden="true">
+            <span class="wax-seal-ring"></span>
+            <span class="wax-seal">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C13 8.2 15.8 11 22 12c-6.2 1-9 3.8-10 10-1-6.2-3.8-9-10-10 6.2-1 9-3.8 10-10z"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <p class="tap-pill envelope-intro-3">
+          <svg class="tap-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+          <span>Tap the envelope to open</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Opened Letter + Side Cats + Stacked Options -->
+    <section id="letter-section" class="stage letter-section is-hidden" aria-label="Apology letter" aria-hidden="true">
+      <header class="stage-header reveal-item reveal-1">
+        <h1 class="display-title">For Ayman</h1>
+      </header>
+
+      <!-- Responsive Stage: Center Letter + Cats below on mobile, flanking on desktop -->
+      <div class="letter-grid">
+
+        <!-- Left Cat: Cat with a Rose -->
+        <figure id="cat-rose" class="cat-card cat-left reveal-item reveal-3" role="button" tabindex="0" aria-label="Cute cat holding a bouquet of red roses. Tap for sparkles.">
+          <div class="cat-float cat-float-a">
+            <div class="cat-frame">
+              <img src="assets/cat-rose.png" alt="Cute cat holding a bouquet of red roses" width="498" height="498" decoding="async">
+            </div>
+            <figcaption id="cat-rose-caption" class="cat-caption">for you</figcaption>
+          </div>
+        </figure>
+
+        <!-- Center Apology Letter Card -->
+        <article class="letter-card reveal-item reveal-2">
+          <span class="letter-stamp" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 2C13 8.2 15.8 11 22 12c-6.2 1-9 3.8-10 10-1-6.2-3.8-9-10-10 6.2-1 9-3.8 10-10z"/>
+            </svg>
+          </span>
+
+          <header class="letter-header">
+            <h2 class="letter-salutation">To ayman,</h2>
+          </header>
+
+          <div class="letter-body">
+            <p class="letter-text">
+              I hope you are good. I&#39;m sorry if you are still mad at me. You know i didn&#39;t mean those words which i said yesterday. I&#39;m still regretting till this time. I have done so many things for you so in return can i ask one favour atleast?. Can we forget the things happened yesterday? and become friends like we used to be. Please accept this smol apology letter from me.
+            </p>
+          </div>
+
+          <footer class="letter-footer">
+            <span class="signoff-label">your friend,</span>
+            <span class="signoff-name">Karan Sharma</span>
+          </footer>
+        </article>
+
+        <!-- Right Cat: Crying Cat -->
+        <figure id="cat-crying" class="cat-card cat-right reveal-item reveal-4" role="button" tabindex="0" aria-label="Cute crying cat wrapped in a blanket. Tap for sparkles.">
+          <div class="cat-float cat-float-b">
+            <div class="cat-frame">
+              <img src="assets/cat-crying.png" alt="Cute crying cat wrapped in a blanket" width="466" height="584" decoding="async" class="img-crying">
+            </div>
+            <figcaption id="cat-crying-caption" class="cat-caption">please forgive me</figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <!-- Stacked Response Options -->
+      <div id="response-options" class="response-options reveal-item reveal-5">
+        <button id="btn-forgive" type="button" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C13 8.2 15.8 11 22 12c-6.2 1-9 3.8-10 10-1-6.2-3.8-9-10-10 6.2-1 9-3.8 10-10z"/>
+          </svg>
+          <span>Okay, I forgive you</span>
+        </button>
+
+        <div id="think-slot" class="think-slot">
+          <button id="btn-think" type="button" class="btn btn-secondary">
+            <span>I will think about it</span>
+          </button>
+        </div>
+
+        <p id="think-hint" class="think-hint is-hidden" aria-live="polite">oops, that button ran away...</p>
+      </div>
+
+      <!-- Celebration Banner -->
+      <div id="celebration-banner" class="celebration-banner is-hidden" role="status" aria-live="polite">
+        <p class="celebration-title">Thank you sooo muchhh</p>
+        <p class="celebration-sub">Best friends again</p>
+        <button id="btn-replay" type="button" class="btn-replay">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>open letter again</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
